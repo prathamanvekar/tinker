@@ -1,0 +1,20 @@
+{
+  "name": "Tinker",
+  "tokens": {
+    "paper": "#f6f7fa",
+    "ink": "#202b3b",
+    "muted": "#58667a",
+    "accent": "#315d9c",
+    "border": "#dce2eb",
+    "bodyFont": "DM Sans",
+    "headingFont": "DM Sans"
+  },
+  "dark": {
+    "paper": "#1c2129",
+    "surface": "#242b35",
+    "ink": "#e6ecf4",
+    "accent": "#95b6eb"
+  },
+  "appearance": "light and dark",
+  "platform": "web"
+}

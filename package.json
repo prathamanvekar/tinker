@@ -1,0 +1,26 @@
+{
+  "name": "tinker",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -k \"npm run dev -w apps/server\" \"npm run dev -w apps/web\"",
+    "build": "npm run build -w apps/server && npm run build -w apps/web",
+    "typecheck": "tsc --noEmit -p apps/server && tsc --noEmit -p apps/web",
+    "test": "npm run test -w apps/server",
+    "lint": "eslint .",
+    "start": "concurrently -k \"npm start -w apps/server\" \"npm start -w apps/web\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "eslint": "^9.39.1",
+    "prettier": "^3.10.3",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.48.0"
+  },
+  "engines": {
+    "node": ">=22 <27"
+  }
+}

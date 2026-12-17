@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Build & TypeScript cache
+dist/
+build/
+.vite/
+*.tsbuildinfo
+
+# Environment & secrets (keep .env.example)
+.env
+.env.*
+!.env.example
+
+# Logs & caches
+*.log
+.eslintcache
+.impeccable/hook.cache.json
+
+# Test & coverage
+coverage/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
