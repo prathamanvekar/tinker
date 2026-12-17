@@ -2,11 +2,11 @@
 
 # Tinker
 
-**Build something. Understand it, too.**
+Build something. Understand it, too.
 
-A local MERN developer workspace combining a Codex coding assistant, 50 interactive technology lessons, and a bounded service compatibility analyzer and upgrade planner.
+A local MERN workspace that brings together a Codex coding assistant, 50 interactive technology lessons, and a repository compatibility analyzer and upgrade planner.
 
-[Features](#features-and-functionality) · [Technologies](#technologies-used) · [Architecture](#application-architecture) · [Setup](#setup-and-installation) · [Run](#running-the-application) · [Checks](#verification-and-limitations)
+[Overview](#overview) · [Features](#features-and-functionality) · [Technologies](#technologies-used) · [Architecture](#application-architecture) · [Setup](#setup-and-installation) · [Running](#running-the-application) · [Verification](#verification-and-limitations)
 
 </div>
 
@@ -14,40 +14,37 @@ A local MERN developer workspace combining a Codex coding assistant, 50 interact
 
 ## Overview
 
-Tinker helps developers make progress inside real Git repositories while understanding the technologies and service contracts involved. Coding tasks, learning modules, and compatibility planning share one local workspace without automatic commits, pushes, deployments, or hidden background AI calls.
+Tinker is a personal local workspace designed to help developers work inside Git repositories while understanding the technologies and service contracts in their codebase. Coding tasks, learning modules, and compatibility planning share one application without automatic commits, pushes, deployments, or unprompted AI calls.
 
 ---
 
 ## Features and Functionality
 
-- **Codex Coding Chat**
-  - **Ask & Build modes**: `Ask` runs in a `read-only` sandbox; `Build` runs in `workspace-write`, both with network access disabled, `approvalPolicy: "never"`, low reasoning effort, and a 10-minute timeout.
-  - **Persistent threads & live progress**: Continues Codex conversations per project, streams task state over Server-Sent Events (SSE), and supports explicit cancellation and retry.
-  - **Optional diagnostics**: Toggle execution activity, working-tree `git status`, `git diff HEAD --` (up to 100 KB), and reported token usage per browser in Settings.
-- **50 Interactive Lessons & Personalization**
-  - **Curated library**: 50 technology topics with core concepts, code examples, common pitfalls, check-your-understanding quizzes, and persisted completion state.
-  - **Hands-on widgets**: Custom interactive simulations for 9 foundational technologies (`html`, `css`, `javascript`, `typescript`, `react`, `node`, `express`, `mongodb`, `python`) and guided prediction exercises for the remaining 41.
-  - **Learning invitations**: Detects technologies mentioned in chat or recent diffs and surfaces non-intrusive invitations that open in a separate tab while coding continues.
-  - **Optional excerpt personalization**: Send a selected snippet (up to 4,000 characters) to OpenAI or Gemini using session-only in-memory credentials; responses are Zod-validated and cached.
-- **Compatibility Analyzer & Upgrade Planner**
-  - **Bounded source snapshot**: Selects up to 12 small text files (<= 18 KB each, <= 48 KB total), excluding secrets, lockfiles, and generated directories, and fingerprints the snapshot with SHA-256.
-  - **Structured AI discovery**: Runs a single read-only Codex turn against a strict JSON schema (90-second timeout, tool calls disallowed) and caches results by project, fingerprint, and model.
-  - **Local upgrade planning**: Uses breadth-first search (`planUpgrade`, bounded to 1,500 states) over recorded pairwise contracts to identify direct upgrades, ordered prerequisites, blocked paths, or missing evidence—with an interactive SVG dependency graph.
-  - **Two-file HTTP verification**: Spawns the included `checkout.mjs` and `pricing.mjs` services on ephemeral loopback ports (zero AI calls) to turn inferred contracts into tested evidence across the 2x3 version matrix.
-- **Accounts, Setup & Repository Safety**
-  - Local accounts with `bcryptjs` password hashing, SHA-256-hashed HTTP-only cookie sessions (7-day expiry), strict `Origin` checks, rate limiting, and per-user project ownership.
-  - Canonical Git root validation, safe empty-directory GitHub HTTPS cloning, light/dark themes, and a **Local setup** view (`Node.js`, `Git`, `MongoDB`, `Codex CLI`) that stays accessible even when MongoDB is offline.
+### Codex Coding Chat
+
+Each connected repository has a persistent conversation backed by the official Codex SDK. Tasks run in either Ask mode (`read-only` sandbox) or Build mode (`workspace-write` sandbox), with network access disabled, `approvalPolicy` set to `never`, low reasoning effort, and a ten-minute runtime timeout. Progress streams to the browser over Server-Sent Events (SSE), and active runs can be cancelled or explicitly retried. Optional diagnostics in Settings reveal execution activity, working-tree `git status`, `git diff HEAD --` (up to 100 KB), and provider token usage when reported.
+
+### Interactive Lessons and Personalization
+
+Tinker includes 50 technology lessons covering core concepts, code examples, common pitfalls, and check-your-understanding questions with per-user completion tracking. Nine foundational topics (`html`, `css`, `javascript`, `typescript`, `react`, `node`, `express`, `mongodb`, and `python`) provide custom interactive widgets, while the remaining 41 use guided prediction exercises. When technologies are mentioned in chat or appear in recent diffs, Tinker can surface inline invitations that open the corresponding lesson in a separate tab without interrupting active coding work. Users can also supply an OpenAI or Gemini key for the current backend session to personalize three structured lesson fields from a code excerpt of up to 4,000 characters.
+
+### Compatibility Analyzer and Upgrade Planner
+
+The compatibility workspace inspects a bounded snapshot of up to 12 small text files (at most 18 KB per file and 48 KB total), excluding credential files, lockfiles, and generated directories. On explicit request, a single read-only Codex turn produces a strict JSON-schema description of discovered services, version orderings, and pairwise contracts, cached in MongoDB by project, snapshot SHA-256 fingerprint, and model. Local breadth-first search (`planUpgrade`, bounded to 1,500 states) then computes direct upgrades, ordered prerequisite steps, blocked targets, or missing-evidence gaps without further AI requests and renders an interactive SVG dependency graph. For the included `checkout.mjs` and `pricing.mjs` example, local HTTP checks can be executed on ephemeral loopback ports to replace inferred contracts with tested results.
+
+### Accounts, Setup, and Repository Safety
+
+Authentication uses local registration and login with `bcryptjs` password hashes, SHA-256-hashed HTTP-only cookie sessions with a seven-day expiry, strict `Origin` header validation, and rate limiting. Project routes enforce user ownership, validate that local paths resolve to Git repository roots, and restrict cloning to empty target directories using HTTPS GitHub URLs without embedded credentials. A Local setup page checks Node.js, Git, MongoDB, and the Codex CLI locally and remains accessible even when MongoDB is unavailable.
 
 ---
 
 ## Technologies Used
 
-| Layer | Stack |
-| --- | --- |
-| **Frontend** | React 19, TypeScript, Vite 7, React Router 7, Lucide React, `react-markdown`, `remark-gfm`, `highlight.js`, `@fontsource/dm-sans` |
-| **Backend** | Node.js (22, 24, or 26 LTS), Express 5, Mongoose 9, MongoDB 8, Zod 4, `bcryptjs`, `helmet`, `express-rate-limit`, `cookie-parser`, `@openai/codex-sdk` |
-| **Shared** | TypeScript monorepo workspace (`@tinker/*`) for topic detection and compatibility graph planning |
-| **Tooling & Tests** | npm workspaces, `concurrently`, `tsx`, `node:test`, `supertest`, `mongodb-memory-server`, ESLint 9, Prettier, Docker Compose |
+The frontend is built with React 19, TypeScript, Vite 7, and React Router 7, using Lucide icons, `react-markdown` with `remark-gfm`, `highlight.js` for syntax highlighting, and self-hosted DM Sans fonts. Styling uses plain CSS with light and dark theme tokens.
+
+The backend runs on Node.js (22, 24, or 26 LTS) with Express 5, Mongoose 9, MongoDB 8, Zod 4, `bcryptjs`, `helmet`, `express-rate-limit`, `cookie-parser`, and `@openai/codex-sdk`. Shared topic detection and compatibility planning logic live in a TypeScript workspace package consumed by both applications.
+
+Development and verification rely on npm workspaces, `concurrently`, `tsx`, `node:test`, `supertest`, `mongodb-memory-server`, ESLint 9, Prettier, and Docker Compose.
 
 ---
 
@@ -56,29 +53,24 @@ Tinker helps developers make progress inside real Git repositories while underst
 ```text
 tinker/
 ├── apps/
-│   ├── web/                     React UI, routing, CSS tokens, interactive lessons, compatibility graph
-│   └── server/                  Express API, Mongoose models, Git helpers, Codex runner, planner, SSE
+│   ├── web/                     React interface, routing, lessons, and compatibility graph
+│   └── server/                  Express API, Mongoose models, Git helpers, Codex runner, and planner
 ├── packages/
-│   └── shared/                  50-topic catalog, regex detector, BFS upgrade-path planner
+│   └── shared/                  50-topic catalog, regex detector, and BFS upgrade planner
 ├── examples/
-│   └── compatibility/           Included Checkout & Pricing HTTP services (checkout.mjs, pricing.mjs)
-└── docs/                        Compatibility planner spec, manual test checklist, Code0 activity log
+│   └── compatibility/           Included Checkout and Pricing HTTP services
+└── docs/                        Compatibility planner notes, manual checklist, and Code0 log
 ```
 
-- **Request flow**: In development, Vite serves the frontend at `http://127.0.0.1:5173` and proxies `/api/*` requests to Express at `http://127.0.0.1:3001`.
-- **Single-process task & lock model**: Coding tasks and compatibility analyses execute independently of browser tabs and share a canonical per-directory in-memory lock so only one run mutates or analyzes a repository at a time. SSE reconnection reads saved task state without re-submitting prompts, and unfinished tasks/analyses mark as `interrupted` if the server restarts.
-- **Persistence**: MongoDB stores users, hashed sessions, projects, messages, tasks (latest 100 summary events), compatibility analyses, and lesson progress. Optional lesson-personalization API keys stay strictly in backend memory for the active Tinker session.
+In development, Vite serves the client at `http://127.0.0.1:5173` and proxies `/api` requests to the Express server at `http://127.0.0.1:3001`. Coding tasks and compatibility analyses execute inside a single backend process independently of open browser tabs, sharing a canonical per-directory lock so only one run accesses a repository at a time. Reconnecting to the SSE stream reads persisted task state without re-submitting prompts, and any tasks or analyses still marked as queued or running when the server starts are marked as interrupted.
+
+MongoDB persists user accounts, hashed sessions, connected projects, chat messages, task records (retaining the latest 100 summary events), compatibility analyses, and lesson progress. Optional OpenAI or Gemini credentials for lesson personalization are kept solely in backend process memory keyed by session and are cleared on logout, password change, or server restart.
 
 ---
 
 ## Setup and Installation
 
-### Prerequisites
-
-- **Node.js**: 22, 24, or 26 LTS (verified on `26.13.1`; see [Node.js releases](https://github.com/nodejs/Release))
-- **Git** and **npm**
-- **MongoDB**: Local MongoDB instance or Docker (`compose.yaml` provides `mongo:8` on `127.0.0.1:27017`)
-- **Codex CLI** *(required only for live coding chat and repository compatibility analysis)*:
+You will need Node.js 22, 24, or 26 LTS (verified on `26.13.1`), npm, Git, and MongoDB (either a local installation or Docker). To use the live Codex coding chat or repository analysis features, install the Codex CLI globally and sign in with your existing account:
 
 ```powershell
 npm install -g @openai/codex
@@ -86,69 +78,45 @@ codex login
 codex login status
 ```
 
-### Installation
+Clone or open the workspace directory, install all monorepo dependencies, and create a `.env` file from `.env.example`:
 
-1. **Install workspace dependencies:**
+```powershell
+npm install
+Copy-Item .env.example .env
+```
 
-   ```powershell
-   npm install
-   ```
+By default, `.env` configures `MONGODB_URI` (`mongodb://127.0.0.1:27017/tinker`), `PORT` (`3001`), `WEB_ORIGIN` (`http://127.0.0.1:5173`), an optional `CODEX_PATH` override if `codex` is not on your `PATH`, and explicit lightweight model defaults (`CODEX_MODEL=gpt-6.1-terra` and `CODEX_ANALYSIS_MODEL=gpt-6.1-terra`). Restart the backend whenever `.env` changes.
 
-2. **Configure environment variables:**
+If you do not already have a local MongoDB service running, start the included MongoDB 8 container before launching the app:
 
-   ```powershell
-   Copy-Item .env.example .env
-   ```
-
-   Key variables in `.env`:
-
-   | Variable | Default | Purpose |
-   | --- | --- | --- |
-   | `MONGODB_URI` | `mongodb://127.0.0.1:27017/tinker` | MongoDB connection string |
-   | `PORT` | `3001` | Express API port (`127.0.0.1`) |
-   | `WEB_ORIGIN` | `http://127.0.0.1:5173` | Allowed origin for cookies and state-changing requests |
-   | `CODEX_PATH` | *(auto-detected)* | Optional absolute path to the native `codex` executable |
-   | `CODEX_MODEL` | `gpt-6.1-terra` | Explicit lightweight model for coding chat (no flagship fallback) |
-   | `CODEX_ANALYSIS_MODEL` | `gpt-6.1-terra` | Explicit model for compatibility source analysis |
-
-   *Restart the backend after editing `.env`.*
-
-3. **Start MongoDB** *(skip if a local MongoDB service is already running)*:
-
-   ```powershell
-   docker compose up -d
-   ```
+```powershell
+docker compose up -d
+```
 
 ---
 
 ## Running the Application
 
-### Development mode
+Start both the Express API and the Vite development server concurrently:
 
 ```powershell
 npm run dev
 ```
 
-Starts the backend (`http://127.0.0.1:3001`) and frontend (`http://127.0.0.1:5173`) concurrently.
-
-### Production build
+For a compiled production run, build both apps and start them together:
 
 ```powershell
 npm run build
 npm start
 ```
 
-### First-run walkthrough
-
-1. Open **`http://127.0.0.1:5173`** (use `127.0.0.1` rather than `localhost` so session cookies and origin checks match `WEB_ORIGIN`).
-2. Register a local account and inspect **Local setup** to verify Node.js, Git, MongoDB, and Codex CLI availability.
-3. Connect an existing Git repository, clone a GitHub HTTPS repo into an empty folder, or click **Open included service example** (creates a separate Git repository at `~/.tinker/checkout-pricing-planner` without modifying `examples/compatibility`).
+Once running, open `http://127.0.0.1:5173` in your browser. Use `127.0.0.1` rather than `localhost` so session cookies and origin checks match `WEB_ORIGIN`. After registering an account, visit Local setup to verify runtime dependencies, then connect an existing Git repository, clone a GitHub HTTPS repository into an empty folder, or choose Open included service example to create a separate Git repository at `~/.tinker/checkout-pricing-planner`.
 
 ---
 
 ## Verification and Limitations
 
-### Automated checks
+Run typechecking, linting, automated tests, and production builds from the repository root:
 
 ```powershell
 npm run typecheck
@@ -158,12 +126,6 @@ npm run test -w apps/web
 npm run build
 ```
 
-Backend tests use `mongodb-memory-server` (the first run downloads a MongoDB binary), temporary Git repositories, mocked Codex/provider clients, and real local HTTP processes for the Checkout/Pricing matrix. See [docs/manual-testing.md](docs/manual-testing.md) and [docs/compatibility-planner.md](docs/compatibility-planner.md) for manual verification steps.
+The server test suite uses `mongodb-memory-server` (the first run downloads a MongoDB binary), temporary Git repositories, mocked Codex and lesson-provider clients, and real local HTTP processes for the Checkout and Pricing matrix. Manual verification steps are documented in [docs/manual-testing.md](docs/manual-testing.md) and [docs/compatibility-planner.md](docs/compatibility-planner.md).
 
-### Key notes and limitations
-
-- **Trusted local boundary**: Single-process local runtime; not intended for untrusted multi-tenant execution.
-- **Explicit AI calls only**: Only submitted coding prompts, requested compatibility analyses, and requested lesson personalizations call AI providers; no automatic retries or model fallbacks occur.
-- **Live provider checks**: No live Codex model turns or paid lesson-provider API calls were run during automated development; Codex SDK event shapes and login status were checked against the [official Codex SDK](https://github.com/openai/codex/tree/main/sdk/typescript).
-- **Local HTTP verification**: Automatic test execution in Compatibility is restricted to the unchanged two-file example (`checkout.mjs` and `pricing.mjs`); arbitrary commands are never executed on user repositories.
-- **Code0 activity log**: Honest tracking of genuine Code0 VS Code extension follow-up work is maintained in [docs/code0-activity-log.md](docs/code0-activity-log.md).
+Tinker operates as a single-process local installation rather than an isolated multi-tenant service. Only explicit coding prompts, requested compatibility analyses, and requested lesson personalizations contact AI providers, and failed runs are never retried automatically or silently downgraded to another model. Live Codex turns and paid lesson-provider calls were not executed during automated development. Automated HTTP verification in Compatibility applies only to the unchanged two-file example (`checkout.mjs` and `pricing.mjs`), and follow-up tracking for genuine Code0 VS Code extension use is recorded in [docs/code0-activity-log.md](docs/code0-activity-log.md).
