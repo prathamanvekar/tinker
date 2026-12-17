@@ -6,7 +6,7 @@ Build something. Understand it, too.
 
 A local MERN workspace that brings together a Codex coding assistant, 50 interactive technology lessons, and a repository compatibility analyzer and upgrade planner.
 
-[Overview](#overview) · [Features](#features-and-functionality) · [Technologies](#technologies-used) · [Architecture](#application-architecture) · [Setup](#setup-and-installation) · [Running](#running-the-application) · [Verification](#verification-and-limitations)
+[Overview](#overview) · [Features](#features-and-functionality) · [Technologies](#technologies-used) · [Architecture](#application-architecture) · [Setup](#setup-and-installation) · [Running](#running-the-application) · [Screenshots](#screenshots-or-a-short-demonstration) · [Code0 Experience](#ai-development-experience---using-code0) · [Verification](#verification-and-limitations)
 
 </div>
 
@@ -129,3 +129,13 @@ npm run build
 The server test suite uses `mongodb-memory-server` (the first run downloads a MongoDB binary), temporary Git repositories, mocked Codex and lesson-provider clients, and real local HTTP processes for the Checkout and Pricing matrix. Manual verification steps are documented in [docs/manual-testing.md](docs/manual-testing.md) and [docs/compatibility-planner.md](docs/compatibility-planner.md).
 
 Tinker operates as a single-process local installation rather than an isolated multi-tenant service. Only explicit coding prompts, requested compatibility analyses, and requested lesson personalizations contact AI providers, and failed runs are never retried automatically or silently downgraded to another model. Live Codex turns and paid lesson-provider calls were not executed during automated development. Automated HTTP verification in Compatibility applies only to the unchanged two-file example (`checkout.mjs` and `pricing.mjs`), and follow-up tracking for genuine Code0 VS Code extension use is recorded in [docs/code0-activity-log.md](docs/code0-activity-log.md).
+
+---
+
+## Screenshots or a Short Demonstration
+
+---
+
+## AI Development Experience - Using Code0
+
+### Specific Tasks Where Code0 Was Used
