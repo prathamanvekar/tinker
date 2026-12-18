@@ -6,7 +6,7 @@ Build something. Understand it, too.
 
 A local MERN workspace that brings together a Codex coding assistant, 50 interactive technology lessons, and a repository compatibility analyzer and upgrade planner.
 
-[Overview](#overview) · [Features](#features-and-functionality) · [Technologies](#technologies-used) · [Architecture](#application-architecture) · [Setup](#setup-and-installation) · [Running](#running-the-application) · [Screenshots](#short-demonstration--screenshots) · [Code0 Experience](#ai-development-experience---using-code0) · [Verification](#verification-and-limitations)
+[Overview](#overview) · [Features](#features-and-functionality) · [Technologies](#technologies-used) · [Architecture](#application-architecture) · [Setup](#setup-and-installation) · [Running](#running-the-application) · [Demo](#short-demonstration) · [Code0 Experience](#ai-development-experience---using-code0) · [Verification](#verification-and-limitations)
 
 </div>
 
@@ -20,7 +20,7 @@ Tinker is a personal local workspace designed to help developers work inside Git
 
 ---
 
-## Short Demonstration / Screenshots
+## Short Demonstration
 
 Please allow a few seconds for the demo GIF to load.
 
