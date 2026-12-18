@@ -1,24 +1,23 @@
 # Code0 activity log
 
-Genuine Code0 extension use has **not** occurred during this implementation. All activities below are pending. Perform actual work in the Code0 VS Code extension before recording outcomes.
+Code0 (CodeZero) was used inside VS Code with the Codex CLI, GPT-6.1 Terra, and low reasoning effort. The completed activities and screenshots are documented in the [README's Code0 experience section](../README.md#ai-development-experience---using-code0).
 
-Copy this template for each activity:
+## Architecture exploration
 
-- Status: Pending / Completed
-- Date:
-- Task:
-- Prompt or action:
-- How Code0 helped:
-- What I independently verified:
-- Actual outcome:
-- Optional screenshot or commit reference:
+Code0 inspected the workspace and traced project loading through React, the API helper, the Vite proxy, Express, and Mongoose. Source cross-checks confirmed the frontend, backend, and shared-package responsibilities. This was a completed source review, without runtime testing or code changes.
 
-Suggested follow-up activities (all pending):
+## Profile and password workflow review
 
-1. Review repository path validation with Code0; independently test paths with spaces and unrelated clone destinations.
-2. Ask Code0 to explain SDK event handling; implement one useful improvement and verify it with a mocked-client test.
-3. Review ownership middleware with Code0 and independently attempt cross-account access.
-4. Propose and implement an additional compatibility scenario; execute it without runtime AI calls.
-5. Inspect lesson keyboard accessibility with Code0 and manually verify a concrete improvement.
+Code0 traced profile navigation, password validation, hashing, database updates, and session invalidation. The explanation was checked against the frontend and server source. The review established expected behavior; it did not independently demonstrate browser behavior.
 
-Do not fabricate extension usage, prompts, screenshots, commits or outcomes.
+## Functions and code graph exploration
+
+The repository was catalogued after Functions initially reported that nothing was indexed. Functions and Graph then displayed feature groups and module dependencies, which were compared with the source layout. Screenshots capture both views; dependency connections are structural evidence rather than runtime verification.
+
+## Landing-page accessibility improvement
+
+After reviewing the landing page, Code0 proposed and implemented an approved change: adding `aria-hidden="true"` to the decorative `hero-aside` container in `Landing.tsx`. Source inspection confirmed the attribute and its scope. Browser accessibility-tree and screen-reader checks remain unverified.
+
+## Password API test review and execution attempt
+
+Code0 reviewed `apps/server/test/profile.test.ts`, explained its assertions, and identified coverage gaps involving password byte limits, rate limiting, and concurrent changes. It attempted `npx tsx --test apps/server/test/profile.test.ts`, but PowerShell could not find `npx`. The review was completed; test execution was blocked before any test ran. That attempt provides no passing or failing application-test result.
