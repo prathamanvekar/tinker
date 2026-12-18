@@ -6,7 +6,7 @@ Build something. Understand it, too.
 
 A local MERN workspace that brings together a Codex coding assistant, 50 interactive technology lessons, and a repository compatibility analyzer and upgrade planner.
 
-[Overview](#overview) · [Features](#features-and-functionality) · [Technologies](#technologies-used) · [Architecture](#application-architecture) · [Setup](#setup-and-installation) · [Running](#running-the-application) · [Screenshots](#screenshots-or-a-short-demonstration) · [Code0 Experience](#ai-development-experience---using-code0) · [Verification](#verification-and-limitations)
+[Overview](#overview) · [Features](#features-and-functionality) · [Technologies](#technologies-used) · [Architecture](#application-architecture) · [Setup](#setup-and-installation) · [Running](#running-the-application) · [Screenshots](#short-demonstration--screenshots) · [Code0 Experience](#ai-development-experience---using-code0) · [Verification](#verification-and-limitations)
 
 </div>
 
@@ -134,7 +134,9 @@ Tinker operates as a single-process local installation rather than an isolated m
 
 ---
 
-## Screenshots or a Short Demonstration
+## Short Demonstration / Screenshots
+
+![Tinker application demo](attachments/Entire%20Demo.gif)
 
 ---
 
