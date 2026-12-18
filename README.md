@@ -150,30 +150,19 @@ Code0 helped connect explanations to implementation details rather than providin
 
 I asked Code0 to explain Tinker's purpose, workspace boundaries, and browser-to-database request flow using actual source references. It traced project loading from `Home.tsx` through the API helper and Vite proxy to Express and Mongoose. Cross-checking the referenced components and workspace entry points confirmed the division between `apps/web`, `apps/server`, and `packages/shared`. The result was a concrete explanation of how the MERN stack supports the application, without changing code.
 
-<details>
-<summary>Architecture review output</summary>
-
 ![Code0 explains Tinker's MERN architecture and project-loading request flow](attachments/Output%201.png)
 
-</details>
 
 #### 2. Tracing password changes and session handling
 
 I used Code0 to follow the profile workflow from the sidebar link to `POST /api/me/password`, including authentication, Zod validation, bcrypt hashing, and MongoDB updates. Checking `Profile.tsx` and `profile.ts` against the explanation confirmed that matching passwords are checked in the UI and server, and a successful change preserves the current session while removing other sessions. This produced a clear account-security walkthrough and expected error cases. The activity was a source review, not a browser test of those outcomes.
 
-<details>
-<summary>Profile and password workflow output</summary>
-
 ![Code0 traces the profile route, password validation, hashing, and session invalidation](attachments/Output%202.png)
 
-</details>
 
 #### 3. Exploring Functions and the code graph
 
 I catalogued the repository and explored Code0's Functions and Graph views. Functions initially reported that nothing was indexed; after cataloguing, it displayed feature groups and connections between API entry points and supporting modules. I compared the displayed module names with the source layout, including the frontend pages and components, backend planner, and shared package. These views complemented the chat explanations with a visual dependency map. The connections describe code structure, not proof that a request executes successfully.
-
-<details>
-<summary>Function mapping and repository graph</summary>
 
 ![Code0 Functions view maps API entry points to supporting modules](attachments/Function%20%26%20%20Feature%20Mapping.png)
 
@@ -181,28 +170,20 @@ I catalogued the repository and explored Code0's Functions and Graph views. Func
 
 ![Code0 module graph connects the frontend, backend, planner, and shared package](attachments/Code%20Graph.png)
 
-</details>
 
 #### 4. Improving landing-page accessibility
 
 I asked Code0 to review the landing page while preserving its design. It identified repeated decorative labels in the hero graphic and recommended hiding that graphic from screen readers. After approval, it added `aria-hidden="true"` to the `hero-aside` container in `Landing.tsx`. Source inspection confirmed the attribute is on the decorative container, with the primary heading, actions, and feature content outside it. The change is limited to accessibility markup; browser accessibility-tree and screen-reader checks remain unverified.
 
-<details>
-<summary>Accessibility recommendation and implemented change</summary>
-
 ![Code0 recommends hiding the decorative hero graphic from screen readers](attachments/Output%203%20-%201.png)
 
 ![Code0 implements the approved aria-hidden attribute and explains verification steps](attachments/Output%203%20-%202.png)
 
-</details>
 
 #### 5. Reviewing API tests and identifying coverage gaps
 
 I asked Code0 to inspect the password-change test and run only `npx tsx --test apps/server/test/profile.test.ts`. It explained the assertions for rejected requests, password hashing, session revocation, and login with the replacement password. Comparing the report with the test confirmed those assertions and highlighted missing coverage for byte limits, rate limiting, and concurrent changes. The command could not run in Code0's PowerShell environment because `npx` was unavailable, so this activity provides a coverage review and a recorded environment issue, not a passing test result.
 
-<details>
-<summary>Test review and execution limitation</summary>
-
 ![Code0 reports the unavailable npx command and reviews existing assertions and coverage gaps](attachments/Output%204.png)
 
-</details>
+
