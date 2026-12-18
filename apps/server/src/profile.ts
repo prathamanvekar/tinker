@@ -54,12 +54,10 @@ export function profileRoutes(app: Express) {
         { $set: { password: hashed } },
       );
       if (!updated.modifiedCount) {
-        res
-          .status(409)
-          .json({
-            error:
-              "Your password changed during this request. Enter the current password and try again.",
-          });
+        res.status(409).json({
+          error:
+            "Your password changed during this request. Enter the current password and try again.",
+        });
         return;
       }
       const others = await Session.find({

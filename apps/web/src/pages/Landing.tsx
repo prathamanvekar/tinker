@@ -54,7 +54,7 @@ export default function Landing() {
               example.
             </p>
           </div>
-          <div className="hero-aside">
+          <div className="hero-aside" aria-hidden="true">
             <div className="mechanism">
               <div className="mechanism-core">
                 <Command size={52} />
