@@ -136,6 +136,8 @@ Tinker operates as a single-process local installation rather than an isolated m
 
 ## Short Demonstration / Screenshots
 
+Please allow a few seconds for the demo GIF to load.
+
 ![Tinker application demo](attachments/Entire%20Demo.gif)
 
 ---
