@@ -20,6 +20,14 @@ Tinker is a personal local workspace designed to help developers work inside Git
 
 ---
 
+## Short Demonstration / Screenshots
+
+Please allow a few seconds for the demo GIF to load.
+
+![Tinker application demo](attachments/Entire%20Demo.gif)
+
+---
+
 ## Features and Functionality
 
 ### Codex Coding Chat
@@ -131,14 +139,6 @@ npm run build
 The server test suite uses `mongodb-memory-server` (the first run downloads a MongoDB binary), temporary Git repositories, mocked Codex and lesson-provider clients, and real local HTTP processes for the Checkout and Pricing matrix. Manual verification steps are documented in [docs/manual-testing.md](docs/manual-testing.md) and [docs/compatibility-planner.md](docs/compatibility-planner.md).
 
 Tinker operates as a single-process local installation rather than an isolated multi-tenant service. Only explicit coding prompts, requested compatibility analyses, and requested lesson personalizations contact AI providers, and failed runs are never retried automatically or silently downgraded to another model. Live Codex turns and paid lesson-provider calls were not executed during automated development. Automated HTTP verification in Compatibility applies only to the unchanged two-file example (`checkout.mjs` and `pricing.mjs`). Code0-assisted reviews, changes, and verification limits are documented in [AI Development Experience](#ai-development-experience---using-code0).
-
----
-
-## Short Demonstration / Screenshots
-
-Please allow a few seconds for the demo GIF to load.
-
-![Tinker application demo](attachments/Entire%20Demo.gif)
 
 ---
 
